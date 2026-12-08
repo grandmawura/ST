@@ -5,9 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Story Theatre with Grandma Wura</title>
 <link href="https://fonts.googleapis.com/css2?family=Macondo&family=Chewy&family=Fredoka:wght@400;500;700&display=swap" rel="stylesheet">
+
 <style>
+  @font-face {
+    font-family: 'MagicSchoolOne';
+    src: url('./Assets/magic-school-one/MagicSchoolOne.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'MagicSchoolTwo';
+    src: url('./Assets/magic-school-one/MagicSchoolTwo.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
 :root{--ink:#0b0b0b;--paper:#fbfaff;--amber:#f5a623;--orange:#e8912d;--plum:#3a1566;--clay:#a8583f;
---display:"Macondo",Georgia,serif;--chunk:"Chewy","Comic Sans MS",cursive;--ui:"Fredoka","Trebuchet MS",sans-serif;
+--display: 'MagicSchoolOne', serif;
+--chunk: 'MagicSchoolTwo', cursive;
+--ui: 'Fredoka', sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
@@ -19,10 +35,10 @@ h2.sec{margin:0 0 22px;text-align:center;font:700 18px/1 var(--ui);letter-spacin
 
 /* NAV */
 .nav{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
-.nav .logo img{height:64px;width:auto;background:none}
+.nav .logo img{height:100px;width:auto;background:none}
 .nav ul{display:flex;gap:22px;list-style:none;margin:0 22px 0 auto;padding:0;font-weight:500}
 .nav ul a{text-decoration:none;opacity:.9}.nav ul a:hover{color:var(--amber)}
-.btn{display:inline-block;font-family:var(--chunk);font-size:15px;letter-spacing:.04em;color:#fff;text-decoration:none;padding:10px 22px;border-radius:6px;background:linear-gradient(#c98a2b,#9a5c12);box-shadow:0 2px 0 #5a3508;border:0;cursor:pointer}
+.btn{display:inline-block;font-family:var(--display);font-size:15px;letter-spacing:.07em;color:#fff;text-decoration:none;padding:10px 22px;border-radius:6px;background:linear-gradient(#c98a2b,#9a5c12);box-shadow:0 2px 0 #5a3508;border:0;cursor:pointer}
 .btn:hover{background:linear-gradient(#e0a03e,#b06d1a)}
 
 /* HERO */
@@ -111,19 +127,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--amber);text-decoration:
     <a class="btn" href="#tickets">Buy Tickets</a>
   </nav>
   <!-- Replace hero.mp4 with the real video file/URL -->
-  <video autoplay muted loop playsinline preload="auto" poster="img.png" aria-hidden="true"><source src="./Assets/herovid.MP4" type="video/mp4"></video>
+  <video autoplay muted loop playsinline preload="auto" poster="./Assets/1.jpg" aria-hidden="true"><source src="./Assets/herovid.MP4" type="video/mp4"></video>
   <h1><span class="a">Story Theatre</span><span class="b">with</span><span class="c">Grandma Wura</span></h1>
 </header>
 
 <section class="trailers" id="trailers" aria-labelledby="t-h">
   <h2 class="sec" id="t-h">Trailers and Teasers</h2>
   <div class="rail"><div class="track" id="track">
-    <button class="clip"><img src="img.png" alt=""><span class="play"></span><span class="cap">2026 Trailer<small>Story Theatre 2026</small></span></button>
-    <button class="clip"><img src="img.png" alt=""><span class="play"></span><span class="cap">2025 Trailer<small>Story Theatre 2025</small></span></button>
-    <button class="clip"><img src="img.png" alt=""><span class="play"></span><span class="cap">2024 Trailer<small>Story Theatre 2024</small></span></button>
-    <button class="clip"><img src="img.png" alt=""><span class="play"></span><span class="cap">Teaser<small>Behind the scenes</small></span></button>
-    <button class="clip"><img src="img.png" alt=""><span class="play"></span><span class="cap">Show clip<small>Opening night</small></span></button>
-    <button class="clip"><img src="img.png" alt=""><span class="play"></span><span class="cap">Show clip<small>Finale</small></span></button>
+    <button class="clip"><img src="./Assets/1.jpg" alt=""><span class="play"></span><span class="cap">2026 Trailer<small>Story Theatre 2026</small></span></button>
+    <button class="clip"><img src="./Assets/2.jpg" alt=""><span class="play"></span><span class="cap">2025 Trailer<small>Story Theatre 2025</small></span></button>
+    <button class="clip"><img src="./Assets/3.jpg" alt=""><span class="play"></span><span class="cap">2024 Trailer<small>Story Theatre 2024</small></span></button>
+    <button class="clip"><img src="./Assets/4.jpg" alt=""><span class="play"></span><span class="cap">Teaser<small>Behind the scenes</small></span></button>
+    <button class="clip"><img src="./Assets/5.jpg" alt=""><span class="play"></span><span class="cap">Show clip<small>Opening night</small></span></button>
+    <button class="clip"><img src="./Assets/6.jpg" alt=""><span class="play"></span><span class="cap">Show clip<small>Finale</small></span></button>
   </div></div>
 </section>
 
@@ -143,9 +159,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--amber);text-decoration:
     <div class="m"><div class="ph circ"><img src="img.png" alt=""></div><h3>Bola Edwards</h3><p>Director / GUS</p></div>
     <div class="m"><div class="ph hept"><img src="img.png" alt=""></div><h3>Charity Omaghomi</h3><p>Music Director</p></div>
     <div class="m"><div class="ph sq"><img src="img.png" alt=""></div><h3>Frank Konwae</h3><p>Choreographer</p></div>
-    <div class="m"><div class="ph hept"><img src="img.png" alt=""></div><h3>Jasper Ogunleye</h3><p>Production Manager</p></div>
-    <div class="m"><div class="ph sq"><img src="img.png" alt=""></div><h3>Patrick Edwards</h3><p>Producer</p></div>
-    <div class="m"><div class="ph circ"><img src="img.png" alt=""></div><h3>David Edwards</h3><p>Asst. Music Director</p></div>
+    <div class="m"><div class="ph hept"><img src="./Assets/Jay.jpg" alt=""></div><h3>Jasper Ogunleye</h3><p>Production Manager</p></div>
+    <div class="m"><div class="ph sq"><img src="./Assets/mrP.jpg" alt=""></div><h3>Patrick Edwards</h3><p>Producer</p></div>
+    <div class="m"><div class="ph circ"><img src="./Assets/dave.jpg" alt=""></div><h3>David Edwards</h3><p>Asst. Music Director</p></div>
     <div class="m"><div class="ph hept"><img src="img.png" alt=""></div><h3>Adaku Iroh</h3><p>Social Media Manager</p></div>
     <div class="m"><div class="ph sq"><img src="img.png" alt=""></div><h3>Chisom Nwaobodo</h3><p>Production Assistant</p></div>
   </div>
