@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tickets · Story Theatre with Grandma Wura</title>
+<link href="https://fonts.googleapis.com/css2?family=Macondo&family=Chewy&family=Fredoka:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--card:#161212;--line:rgba(255,255,255,.14);--amber:#f5a623;
+--display:"Macondo",Georgia,serif;--chunk:"Chewy","Comic Sans MS",cursive;--ui:"Fredoka","Trebuchet MS",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--ink);color:#fff;font-family:var(--ui);line-height:1.45}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line)}
+header img{height:70px;width:auto}
+header a.back{color:#fff;text-decoration:none;font-weight:500;opacity:.85}header a.back:hover{color:var(--amber)}
+.intro{text-align:center;padding:28px 20px 8px}
+.intro h1{margin:0;font:400 clamp(30px,5vw,48px)/1.05 var(--display);color:var(--amber)}
+.intro p{margin:8px 0 0;opacity:.8}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:24px;max-width:1180px;margin:0 auto;padding:20px}
+.mapcard,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.mapcard{padding:14px;position:relative}
+.mapcard svg{width:100%;height:auto;display:block}
+.zone{cursor:pointer;stroke:#2a2a2a;stroke-width:1.5;vector-effect:non-scaling-stroke;transition:opacity .2s,filter .2s}
+.zone:hover,.zone:focus-visible{filter:brightness(.9) saturate(1.4);stroke:#fff;stroke-width:3}
+.zone.dim{opacity:.35}
+.zone.sel{stroke:var(--amber);stroke-width:4;filter:saturate(1.5)}
+.zone.sold{cursor:not-allowed}
+.lbl{font:700 26px var(--ui);fill:#222;text-anchor:middle;pointer-events:none;letter-spacing:.03em}
+.lbl.big{font-size:40px}
+.stage{fill:#bdbdbd}.stagelbl{font:700 34px var(--ui);fill:#222;text-anchor:middle}
+.tip{position:absolute;pointer-events:none;background:#000;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;opacity:0;transition:opacity .15s;transform:translate(-50%,-120%);white-space:nowrap;z-index:5}
+.tip.on{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:10px 0 2px;font-size:14px}
+.legend button{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);color:#fff;border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer}
+.legend button:hover{border-color:var(--amber)}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.panel{padding:22px;align-self:start;position:sticky;top:16px}
+.panel h2{margin:0 0 4px;font:400 28px/1.1 var(--display);color:var(--amber)}
+.empty{opacity:.75}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 6px}
+.row b{font:400 30px/1 var(--chunk)}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber)}
+.small{font-size:13px;opacity:.75;margin-top:6px}
+.qty{display:flex;align-items:center;gap:12px;margin:18px 0}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:#fff;font-size:22px;cursor:pointer}
+.qty button:hover:not(:disabled){border-color:var(--amber)}.qty button:disabled{opacity:.35;cursor:not-allowed}
+.qty output{min-width:28px;text-align:center;font:400 26px var(--chunk)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px;margin-bottom:16px}
+.total b{font:400 32px/1 var(--chunk);color:var(--amber)}
+.btn{display:block;width:100%;text-align:center;font:400 18px var(--chunk);letter-spacing:.04em;color:#fff;padding:13px;border-radius:8px;border:0;cursor:pointer;background:linear-gradient(#c98a2b,#9a5c12);box-shadow:0 2px 0 #5a3508}
+.btn:hover:not(:disabled){background:linear-gradient(#e0a03e,#b06d1a)}.btn:disabled{opacity:.4;cursor:not-allowed}
+#msg{min-height:1.4em;margin-top:10px;font-size:14px;color:var(--amber)}
+@media(max-width:820px){main{grid-template-columns:1fr}.panel{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a href="./index.html"><img src="./Assets/Story Theatre With Grandma Wura Logo NEW 1.png" alt="Story Theatre with Grandma Wura"></a>
+  <a class="back" href="./index.html">← Back to site</a>
+</header>
+
+<div class="intro">
+  <h1>Choose your seats</h1>
+  <p>Story Theatre 2027 · Main Bowl, National Theatre, Lagos · Select a section on the map</p>
+</div>
+
+<main>
+  <section class="mapcard" aria-label="Seating map">
+    <svg viewBox="-110 -110 1232 870" role="group" aria-label="Main Bowl seating map">
+      <polygon class="stage" points="260,-100 752,-100 690,-12 322,-12"/>
+      <text class="stagelbl" x="506" y="-42">STAGE</text>
+      <g id="zones">
+        <path id="upper" class="zone" fill="#FFBEDC" transform="translate(506 0) scale(1.18) translate(-506 0)" d="M956 0L930.5 17.4506L942.5 46.006L960.5 98.3577L973.5 159.699L977.5 195.129V215.752V261.23L973.5 300.361L968 326.273L949 343.194L911.5 371.75L872 399.248L815.5 433.091L747 463.762L679.5 485.972L608.5 501.307L545.5 508.71H486L428.5 504.48L362 493.375L315 481.212L272.5 466.406L236.5 453.715L192.5 431.505L135 398.719L82 360.645L41.5 326.273L36.5 299.832L31.5 237.962L34 177.678L43 126.384L59.5 66.1006L81.5 18.5082L51.5 1.58641L34 41.7756L15.5 99.9441L3.5 156.526L0 219.454V271.277L8 324.157L23 371.75L54.5 421.457L91 466.406L128 498.663L173 528.276L219 554.188L263.5 573.224L309 588.031L359.5 599.136L410 610.241L461.5 615H520L593 610.241L661 599.136L716.5 583.272L762 566.879L810.5 544.669L865 511.354L900.5 483.856L938.5 445.254L964 410.353L984 374.923L1005 318.869L1012 254.884L1009 184.553L1000.5 126.913L988.5 80.9071L972.5 32.2571L956 0Z" tabindex="0" role="button"/>
+        <path id="vip" class="zone" fill="#BEFFFF" d="M956 0L930.5 17.4506L942.5 46.006L960.5 98.3577L973.5 159.699L977.5 195.129V215.752V261.23L973.5 300.361L968 326.273L949 343.194L911.5 371.75L872 399.248L815.5 433.091L747 463.762L679.5 485.972L608.5 501.307L545.5 508.71H486L428.5 504.48L362 493.375L315 481.212L272.5 466.406L236.5 453.715L192.5 431.505L135 398.719L82 360.645L41.5 326.273L36.5 299.832L31.5 237.962L34 177.678L43 126.384L59.5 66.1006L81.5 18.5082L51.5 1.58641L34 41.7756L15.5 99.9441L3.5 156.526L0 219.454V271.277L8 324.157L23 371.75L54.5 421.457L91 466.406L128 498.663L173 528.276L219 554.188L263.5 573.224L309 588.031L359.5 599.136L410 610.241L461.5 615H520L593 610.241L661 599.136L716.5 583.272L762 566.879L810.5 544.669L865 511.354L900.5 483.856L938.5 445.254L964 410.353L984 374.923L1005 318.869L1012 254.884L1009 184.553L1000.5 126.913L988.5 80.9071L972.5 32.2571L956 0Z" tabindex="0" role="button"/>
+        <path id="lower" class="zone" fill="#FFFFBE" d="M954.013 80.9263L930.025 20L900.041 40.1322L835.076 87.8137H692.151H552.725H413.799H344.835H260.879H169.428L105.961 38.013L79.4754 20.5298L61.9847 58.1452L38.9968 139.204L33 185.296V210.196V271.652L38.9968 325.161L56.4876 339.996L94.4675 373.902L144.441 405.16L187.418 432.18L234.893 456.021L307.855 481.451L361.826 494.696L404.803 502.642L454.277 509H488.759H547.728L585.208 505.291L631.683 497.874L678.658 487.278L730.631 470.325L792.098 445.425L865.06 405.16L927.027 360.658L968.505 325.691L972.503 301.85L978 238.275L975.501 183.177L968.505 134.436L954.013 80.9263Z" tabindex="0" role="button"/>
+      </g>
+      <text class="lbl big" x="506" y="230">MAIN BOWL</text>
+      <text class="lbl" x="506" y="292">LOWER CIRCLE</text>
+      <text class="lbl" x="506" y="562">VIP</text>
+      <text class="lbl" x="506" y="682">UPPER CIRCLE</text>
+    </svg>
+    <div class="tip" id="tip"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <aside class="panel" aria-live="polite">
+    <div id="empty" class="empty">
+      <h2>Pick a section</h2>
+      <p>Tap or click a coloured area on the map to see how many seats are left and the price.</p>
+    </div>
+    <div id="detail" hidden>
+      <h2 id="name"></h2>
+      <div class="row"><span>Seats available</span><b id="avail"></b></div>
+      <div class="bar"><i id="fill"></i></div>
+      <div class="small" id="of"></div>
+      <div class="row"><span>Price per ticket</span><b id="price"></b></div>
+      <div class="qty">
+        <span>Tickets</span>
+        <button id="minus" aria-label="Fewer tickets">−</button>
+        <output id="q">1</output>
+        <button id="plus" aria-label="More tickets">+</button>
+      </div>
+      <div class="total"><span>Total</span><b id="total"></b></div>
+      <button class="btn" id="go">Continue to checkout</button>
+      <div id="msg"></div>
+    </div>
+  </aside>
+</main>
+
+<script>
+// Edit seats, availability and prices here.
+var ZONES = {
+  lower: {name:"Lower Circle (Main Bowl)", total:1240, avail:862, price:25000, color:"#FFFFBE"},
+  vip:   {name:"VIP",                      total:320,  avail:104, price:50000, color:"#BEFFFF"},
+  upper: {name:"Upper Circle",             total:1100, avail:745, price:15000, color:"#FFBEDC"}
+};
+var MAX = 10, cur = null, qty = 1;
+var $ = function(i){return document.getElementById(i)};
+var fmt = function(n){return "₦" + n.toLocaleString("en-NG")};
+
+var legend = $("legend");
+Object.keys(ZONES).forEach(function(k){
+  var b = document.createElement("button");
+  b.innerHTML = '<span class="sw" style="background:'+ZONES[k].color+'"></span>'+ZONES[k].name+' · '+fmt(ZONES[k].price);
+  b.onclick = function(){select(k)};
+  legend.appendChild(b);
+  var el = $(k);
+  el.setAttribute("aria-label", ZONES[k].name + ", " + ZONES[k].avail + " seats available, " + fmt(ZONES[k].price));
+  if (ZONES[k].avail === 0) el.classList.add("sold");
+  el.addEventListener("click", function(){select(k)});
+  el.addEventListener("keydown", function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();select(k)}});
+  el.addEventListener("mousemove", function(e){tip(k,e)});
+  el.addEventListener("mouseleave", function(){$("tip").classList.remove("on")});
+});
+
+function tip(k,e){
+  var t = $("tip"), r = t.parentNode.getBoundingClientRect();
+  t.textContent = ZONES[k].name + " · " + ZONES[k].avail + " left · " + fmt(ZONES[k].price);
+  t.style.left = (e.clientX - r.left) + "px"; t.style.top = (e.clientY - r.top) + "px";
+  t.classList.add("on");
+}
+function select(k){
+  cur = k; qty = 1; var z = ZONES[k];
+  Object.keys(ZONES).forEach(function(j){
+    $(j).classList.toggle("sel", j===k); $(j).classList.toggle("dim", j!==k);
+  });
+  $("empty").hidden = true; $("detail").hidden = false;
+  $("name").textContent = z.name;
+  $("avail").textContent = z.avail === 0 ? "Sold out" : z.avail.toLocaleString("en-NG");
+  $("fill").style.width = (100 * z.avail / z.total) + "%";
+  $("of").textContent = "of " + z.total.toLocaleString("en-NG") + " seats";
+  $("price").textContent = fmt(z.price);
+  $("msg").textContent = "";
+  render();
+}
+function render(){
+  var z = ZONES[cur], max = Math.min(MAX, z.avail);
+  $("q").textContent = qty;
+  $("minus").disabled = qty <= 1;
+  $("plus").disabled = qty >= max;
+  $("total").textContent = fmt(z.price * qty);
+  $("go").disabled = z.avail === 0;
+}
+$("minus").onclick = function(){qty--; render()};
+$("plus").onclick = function(){qty++; render()};
+$("go").onclick = function(){
+  $("msg").textContent = "Checkout isn't connected yet: " + qty + " × " + ZONES[cur].name + " = " + $("total").textContent;
+};
+</script>
+</body>
+</html>
