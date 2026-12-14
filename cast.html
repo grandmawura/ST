@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cast · Story Theatre with Grandma Wura</title>
+<link href="https://fonts.googleapis.com/css2?family=Macondo&family=Chewy&family=Fredoka:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--amber:#f5a623;--line:rgba(255,255,255,.14);
+--display:"Macondo",Georgia,serif;--chunk:"Chewy","Comic Sans MS",cursive;--ui:"Fredoka","Trebuchet MS",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--ink);color:#fff;font-family:var(--ui);line-height:1.45}
+img{display:block;max-width:100%;background:#5b4a3a}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header{display:flex;align-items:center;gap:24px;padding:12px 20px;border-bottom:1px solid var(--line)}
+header img{height:60px;width:auto;background:none}
+header nav{display:flex;gap:22px;margin-left:auto;font-weight:500}
+header nav a{color:#fff;text-decoration:none;opacity:.85}header nav a:hover,header nav a[aria-current]{color:var(--amber);opacity:1}
+.btn{font-family:var(--chunk);font-size:15px;letter-spacing:.04em;color:#fff;text-decoration:none;padding:10px 20px;border-radius:6px;background:linear-gradient(#c98a2b,#9a5c12);box-shadow:0 2px 0 #5a3508}
+.btn:hover{background:linear-gradient(#e0a03e,#b06d1a)}
+.intro{text-align:center;padding:36px 20px 12px}
+.intro h1{margin:0;font:400 clamp(36px,6vw,64px)/1 var(--display);color:var(--amber)}
+.intro p{margin:10px auto 0;max-width:520px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1160px;margin:0 auto;padding:24px 20px 64px}
+.c{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#000;cursor:pointer;border:1px solid var(--line)}
+.c>img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .4s}
+.c .tag{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:400 20px/1.1 var(--display);transition:opacity .25s}
+.c .info{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:linear-gradient(180deg,rgba(40,10,10,.35),rgba(15,5,5,.94) 55%);opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}
+.c:hover>img,.c:focus-visible>img,.c.open>img{transform:scale(1.07);filter:brightness(.6)}
+.c:hover .info,.c:focus-visible .info,.c.open .info{opacity:1;transform:none}
+.c:hover .tag,.c:focus-visible .tag,.c.open .tag{opacity:0}
+.info h2{margin:0 0 10px;font:400 clamp(28px,3.4vw,40px)/1 var(--display);color:var(--amber)}
+.info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:15px}
+.info dt{opacity:.65}.info dd{margin:0;font-weight:500;word-break:break-word}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}header nav{display:none}header .btn{margin-left:auto}.info{padding:12px}.info dl{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+a{color:inherit}
+
+/* FOOTER */
+footer{background:#000;padding:44px 20px calc(28px + env(safe-area-inset-bottom,0px));border-top:3px solid var(--amber)}
+.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;max-width:980px;margin:0 auto}
+footer img{height:200px;width:auto;background:none;margin-bottom:10px}
+footer h4{margin:0 0 10px;font:400 20px/1 var(--display);color:var(--amber)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}footer a:hover{color:var(--amber);text-decoration:underline}
+.copy{max-width:980px;margin:28px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;opacity:.7; text-align: center; }
+
+@media(max-width:760px){
+.nav ul{display:none}.nav .btn{margin-left:auto}
+.grid,.goods{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr}
+.clip{width:180px}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <a href="./index.html"><img src="./Assets/Story Theatre With Grandma Wura Logo NEW 1.png" alt="Story Theatre with Grandma Wura"></a>
+  <nav aria-label="Main"><a href="./index.html">Home</a><a href="./cast.html" aria-current="page">Cast</a><a href="./crew.html">Crew</a><a href="./merch.html">Merch</a><a href="./contact.html">Contact</a></nav>
+  <a class="btn" href="./second.html">Buy Tickets</a>
+</header>
+
+<div class="intro">
+  <h1>Meet the Cast</h1>
+  <p>The performers behind Story Theatre. Hover over, or tap, a face to find out more.</p>
+</div>
+
+<main class="grid" id="grid">
+  <!-- ===== CAST MEMBER 01  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 01">
+    <img src="./Assets/IMG_6401.jpg" alt="Photo of Cast Member 01">
+    <div class="tag">Jennifer</div>
+    <div class="info">
+      <h2>Jennifer</h2>
+      <dl>
+        <dt>Age</dt><dd>23</dd>
+        <dt>Height</dt><dd>5'6"</dd>
+        <dt>Complexion</dt><dd>Light brown</dd>
+        <dt>Email</dt><dd>castmember01@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember01</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CAST MEMBER 02  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 02">
+    <img src="./Assets/IMG_6422.jpg" alt="Photo of Cast Member 02">
+    <div class="tag">Aria</div>
+    <div class="info">
+      <h2>Aria Kure</h2>
+      <dl>
+        <dt>Age</dt><dd>24</dd>
+        <dt>Height</dt><dd>5'5"</dd>
+        <dt>Complexion</dt><dd>Dark</dd>
+        <dt>Email</dt><dd>castmember02@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember02</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CAST MEMBER 03  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 03">
+    <img src="./Assets/IMG_6429.jpg" alt="Photo of Cast Member 03">
+    <div class="tag">Francis</div>
+    <div class="info">
+      <h2>Francis Mbamba</h2>
+      <dl>
+        <dt>Age</dt><dd>19</dd>
+        <dt>Height</dt><dd>5'7"</dd>
+        <dt>Complexion</dt><dd>Dark brown</dd>
+        <dt>Email</dt><dd>castmember03@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember03</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CAST MEMBER 04  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 04">
+    <img src="./Assets/IMG_6567.jpg" alt="Photo of Cast Member 04">
+    <div class="tag">Ann</div>
+    <div class="info">
+      <h2>Ann</h2>
+      <dl>
+        <dt>Age</dt><dd>30</dd>
+        <dt>Height</dt><dd>5'7"</dd>
+        <dt>Complexion</dt><dd>Deep brown</dd>
+        <dt>Email</dt><dd>castmember04@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember04</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CAST MEMBER 05 ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 05">
+    <img src="./Assets/IMG_6897.jpg" alt="Photo of Cast Member 05">
+    <div class="tag">Mayah</div>
+    <div class="info">
+      <h2>Mayah Da-Silva</h2>
+      <dl>
+        <dt>Age</dt><dd>15</dd>
+        <dt>Height</dt><dd>5'4"</dd>
+        <dt>Complexion</dt><dd>Caramel</dd>
+        <dt>Email</dt><dd>castmember05@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember05</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CAST MEMBER 06  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 06">
+    <img src="./Assets/IMG_6939.jpg" alt="Photo of Cast Member 06">
+    <div class="tag">Peace</div>
+    <div class="info">
+      <h2>Peace Okeke</h2>
+      <dl>
+        <dt>Age</dt><dd>29</dd>
+        <dt>Height</dt><dd>5'7"</dd>
+        <dt>Complexion</dt><dd>Fair</dd>
+        <dt>Email</dt><dd>castmember06@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember06</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CAST MEMBER 07  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 07">
+    <img src="./Assets/IMG_7166.jpg" alt="Photo of Cast Member 07">
+    <div class="tag">Theodora</div>
+    <div class="info">
+      <h2>Theodora Oma</h2>
+      <dl>
+        <dt>Age</dt><dd>40</dd>
+        <dt>Height</dt><dd>5'6"</dd>
+        <dt>Complexion</dt><dd>Light brown</dd>
+        <dt>Email</dt><dd>castmember07@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember07</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CAST MEMBER 08 ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 08">
+    <img src="./Assets/IMG_7173.jpg" alt="Photo of Cast Member 08">
+    <div class="tag">Floyd</div>
+    <div class="info">
+      <h2>Floyd Igbo</h2>
+      <dl>
+        <dt>Age</dt><dd>26</dd>
+        <dt>Height</dt><dd>5'9"</dd>
+        <dt>Complexion</dt><dd>Medium brown</dd>
+        <dt>Email</dt><dd>castmember08@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember08</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CAST MEMBER 09  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 09">
+    <img src="./Assets/IMG_7183.jpg" alt="Photo of Cast Member 09">
+    <div class="tag">Deola</div>
+    <div class="info">
+      <h2>Deola Awodeyin</h2>
+      <dl>
+        <dt>Age</dt><dd>31</dd>
+        <dt>Height</dt><dd>5'9"</dd>
+        <dt>Complexion</dt><dd>Dark brown</dd>
+        <dt>Email</dt><dd>castmember09@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember09</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CAST MEMBER 10  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 10">
+    <img src="./Assets/WISH-19.jpg" alt="Photo of Cast Member 10">
+    <div class="tag">Olaoluwa</div>
+    <div class="info">
+      <h2>Ojo Olaoluwa</h2>
+      <dl>
+        <dt>Age</dt><dd>18</dd>
+        <dt>Height</dt><dd>5'5"</dd>
+        <dt>Complexion</dt><dd>Deep brown</dd>
+        <dt>Email</dt><dd>castmember10@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember10</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CAST MEMBER 11  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 11">
+    <img src="./Assets/IMG_6988.jpg" alt="Photo of Cast Member 11">
+    <div class="tag">Dawn</div>
+    <div class="info">
+      <h2>Dawn Raine</h2>
+      <dl>
+        <dt>Age</dt><dd>20</dd>
+        <dt>Height</dt><dd>5'4"</dd>
+        <dt>Complexion</dt><dd>Caramel</dd>
+        <dt>Email</dt><dd>castmember11@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember11</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CAST MEMBER 12  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 12">
+    <img src="./Assets/WISH-63.jpg" alt="Photo of Cast Member 12">
+    <div class="tag">Patrick</div>
+    <div class="info">
+      <h2>Patrick Diabuah</h2>
+      <dl>
+        <dt>Age</dt><dd>26</dd>
+        <dt>Height</dt><dd>5'8"</dd>
+        <dt>Complexion</dt><dd>Dark</dd>
+        <dt>Email</dt><dd>castmember12@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember12</dd>
+      </dl>
+    </div>
+  </article>
+</main>
+
+<footer id="contact">
+  <div class="fgrid">
+    <div><img src="./Assets/Story Theatre With Grandma Wura Logo NEW 1.png" alt="Story Theatre with Grandma Wura"></div>
+    <div><h4>Follow us</h4><ul>
+      <li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">X (Twitter)</a></li><li><a href="#">TikTok</a></li><li><a href="#">YouTube</a></li><li><a href="#">Spotify</a></li></ul></div>
+    <div><h4>Contact</h4><ul>
+      <li><a href="mailto:grandmawurahub@gmail.com.com">grandmawurahub@gmail.com</a></li><li><a href="tel:+2340000000000">+234 000 000 0000</a></li><li>Venue address, City</li><li><a href="./second.html">Buy tickets</a></li></ul></div>
+  </div>
+  <div class="copy">© 2026 Story Theatre with Grandma Wura. All rights reserved.</div>
+</footer>
+
+<script>
+// Only handles tap-to-open on touch screens. All cast details live in the HTML above.
+document.querySelectorAll(".c").forEach(function(el){
+  el.addEventListener("click", function(){
+    var was = el.classList.contains("open");
+    document.querySelectorAll(".c.open").forEach(function(o){o.classList.remove("open")});
+    if (!was) el.classList.add("open");
+  });
+  el.addEventListener("keydown", function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}});
+});
+document.querySelectorAll("img").forEach(function(i){i.addEventListener("error",function(){i.style.visibility="hidden"})});
+</script>
+</body>
+</html>
