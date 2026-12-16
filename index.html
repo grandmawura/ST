@@ -52,8 +52,31 @@ h2.sec{margin:0 0 22px;text-align:center;font:700 18px/1 var(--ui);letter-spacin
 .hero h1 .c{display:block;font-size:clamp(60px,13vw,160px)}
 
 /* CAROUSEL */
-.trailers{background:var(--orange);color:var(--ink);padding:36px 0 44px;overflow:hidden;
-background-image:radial-gradient(circle at 12% 30%,rgba(0,0,0,.08) 0 28px,transparent 29px),radial-gradient(circle at 88% 70%,rgba(0,0,0,.08) 0 36px,transparent 37px),repeating-linear-gradient(45deg,transparent 0 22px,rgba(0,0,0,.04) 22px 24px)}
+.trailers{
+  position:relative;
+  isolation:isolate;                 /* keeps the doodle above the orange, below the content */
+  background:var(--orange);
+  color:var(--ink);
+  padding:36px 0 44px;
+  overflow:hidden;                   /* you already had this */
+  background-image:
+    radial-gradient(circle at 12% 30%,rgba(0,0,0,.08) 0 28px,transparent 29px),
+    radial-gradient(circle at 88% 70%,rgba(0,0,0,.08) 0 36px,transparent 37px),
+    
+}
+.trailers::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("./Assets/doodle.png") center/cover no-repeat;
+  opacity:.12;                       /* raise or lower to taste */
+  z-index:-1;
+  pointer-events:none;
+}
+
+
+
+
 .rail{overflow:hidden}
 .track{display:flex;gap:20px;width:max-content;animation:scroll 40s linear infinite}
 .rail:hover .track,.rail:focus-within .track{animation-play-state:paused}
@@ -76,8 +99,26 @@ background-image:radial-gradient(circle at 12% 30%,rgba(0,0,0,.08) 0 28px,transp
 .sep{font:400 clamp(38px,10vw,104px)/1.15 var(--chunk)}
 
 /* PEOPLE */
-.people{padding:44px 20px 56px;color:var(--ink);background-color:var(--paper);
-background-image:radial-gradient(circle at 6% 40%,rgba(0,0,0,.04) 0 40px,transparent 41px),radial-gradient(circle at 94% 20%,rgba(0,0,0,.04) 0 34px,transparent 35px)}
+.people{
+  position:relative;
+  isolation:isolate;
+  padding:44px 20px 56px;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 6% 40%,rgba(0,0,0,.04) 0 40px,transparent 41px),
+    radial-gradient(circle at 94% 20%,rgba(0,0,0,.04) 0 34px,transparent 35px);
+}
+.people::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("./Assets/doodle.png") center/cover no-repeat;
+  opacity:.03;                 /* lighter than on orange, since the paper is pale */
+  z-index:-1;
+  pointer-events:none;
+}
+
 .people.alt{background-color:#f3e9d9}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px;max-width:980px;margin:0 auto}
 .m{text-align:center}
