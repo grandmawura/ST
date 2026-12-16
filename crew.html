@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crew · Story Theatre with Grandma Wura</title>
+<link href="https://fonts.googleapis.com/css2?family=Macondo&family=Chewy&family=Fredoka:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--amber:#f5a623;--line:rgba(255,255,255,.14);
+--display:"Macondo",Georgia,serif;--chunk:"Chewy","Comic Sans MS",cursive;--ui:"Fredoka","Trebuchet MS",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--ink);color:#fff;font-family:var(--ui);line-height:1.45}
+img{display:block;max-width:100%;background:#5b4a3a}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header{display:flex;align-items:center;gap:24px;padding:12px 20px;border-bottom:1px solid var(--line)}
+header img{height:60px;width:auto;background:none}
+header nav{display:flex;gap:22px;margin-left:auto;font-weight:500}
+header nav a{color:#fff;text-decoration:none;opacity:.85}header nav a:hover,header nav a[aria-current]{color:var(--amber);opacity:1}
+.btn{font-family:var(--chunk);font-size:15px;letter-spacing:.04em;color:#fff;text-decoration:none;padding:10px 20px;border-radius:6px;background:linear-gradient(#c98a2b,#9a5c12);box-shadow:0 2px 0 #5a3508}
+.btn:hover{background:linear-gradient(#e0a03e,#b06d1a)}
+.intro{text-align:center;padding:36px 20px 12px}
+.intro h1{margin:0;font:400 clamp(36px,6vw,64px)/1 var(--display);color:var(--amber)}
+.intro p{margin:10px auto 0;max-width:520px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1160px;margin:0 auto;padding:24px 20px 64px}
+.c{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#000;cursor:pointer;border:1px solid var(--line)}
+.c>img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .4s}
+.c .tag{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:400 20px/1.1 var(--display);transition:opacity .25s}
+.c .info{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:linear-gradient(180deg,rgba(40,10,10,.35),rgba(15,5,5,.94) 55%);opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}
+.c:hover>img,.c:focus-visible>img,.c.open>img{transform:scale(1.07);filter:brightness(.6)}
+.c:hover .info,.c:focus-visible .info,.c.open .info{opacity:1;transform:none}
+.c:hover .tag,.c:focus-visible .tag,.c.open .tag{opacity:0}
+.info h2{margin:0 0 10px;font:400 clamp(28px,3.4vw,40px)/1 var(--display);color:var(--amber)}
+.info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:15px}
+.info dt{opacity:.65}.info dd{margin:0;font-weight:500;word-break:break-word}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}header nav{display:none}header .btn{margin-left:auto}.info{padding:12px}.info dl{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+a{color:inherit}
+
+/* FOOTER */
+footer{background:#000;padding:44px 20px calc(28px + env(safe-area-inset-bottom,0px));border-top:3px solid var(--amber);text-align:center}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;max-width:1100px;margin:0 auto;justify-items:center}
+footer img{height:200px;width:auto;background:none;margin:0 auto 10px}
+footer h4{margin:0 0 10px;font:400 20px/1 var(--display);color:var(--amber)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;justify-items:center}
+footer a{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;overflow-wrap:anywhere}
+footer a:hover{color:var(--amber);text-decoration:underline}
+footer svg{flex:none}
+.copy{max-width:980px;margin:28px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;opacity:.7;text-align:center}
+
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+
+@media(max-width:760px){
+.nav ul{display:none}.nav .btn{margin-left:auto}
+.grid,.goods{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr}
+.clip{width:180px}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <a href="./index.html"><img src="./Assets/Story Theatre With Grandma Wura Logo NEW 1.png" alt="Story Theatre with Grandma Wura"></a>
+  <nav aria-label="Main">
+    <a href="./index.html">Home</a>
+    <a href="./cast.html" >Cast</a>
+    <a href="./crew.html" aria-current="page">Crew</a>
+    <a href="./merch.html">Merch</a>
+    <a href="./donate.html" >Donate</a>
+    </nav>
+  <a class="btn" href="./second.html">Buy Tickets</a>
+</header>
+
+<div class="intro">
+  <h1>Meet the Crew</h1>
+  <p>The performers behind Story Theatre. Hover over, or tap, a face to find out more.</p>
+</div>
+
+<main class="grid" id="grid">
+  <!-- ===== CREW MEMBER 01  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 01">
+    <img src="./Assets/IMG_6375.jpg" alt="Photo of Cast Member 01">
+    <div class="tag">Bola</div>
+    <div class="info">
+      <h2>Bola Edwards</h2>
+      <dl>
+        <dt>Role</dt><dd>Director</dd>
+        <dt>Email</dt><dd>castmember01@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember01</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CREW MEMBER 02  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 02">
+    <img src="./Assets/IMG_6322.jpg" alt="Photo of Cast Member 02">
+    <div class="tag">Frank</div>
+    <div class="info">
+      <h2>Frank Konwea</h2>
+      <dl>
+        <dt>Role</dt><dd>Choreographer</dd>
+        <dt>Email</dt><dd>castmember02@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember02</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CREW MEMBER 03  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 03">
+    <img src="" alt="Charity">
+    <div class="tag">Charity</div>
+    <div class="info">
+      <h2>Charity Omaghomi</h2>
+      <dl>
+        <dt>Role</dt><dd>Music Director</dd>
+        <dt>Email</dt><dd>castmember03@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember03</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CREW MEMBER 04  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 04">
+    <img src="./Assets/mrP.jpg" alt="Photo of Cast Member 04">
+    <div class="tag">Patrick</div>
+    <div class="info">
+      <h2>Patrick Edwards </h2>
+      <dl>
+        <dt>Role</dt><dd>Producer</dd>
+        <dt>Email</dt><dd>castmember04@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember04</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CREW MEMBER 05 ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 05">
+    <img src="./Assets/IMG_6420.jpg" alt="Photo of Cast Member 05">
+    <div class="tag">Jasper</div>
+    <div class="info">
+      <h2>Jasper Ogunleye</h2>
+      <dl>
+        <dt>Role</dt><dd>Production Manager</dd>
+        <dt>Email</dt><dd>jasperogunleye28@gmail.com</dd>
+        <dt>Instagram</dt><dd>@eve.isagod</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CREW MEMBER 06  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 06">
+    <img src="./Assets/dave.jpg" alt="Photo of Cast Member 06">
+    <div class="tag">Daveed</div>
+    <div class="info">
+      <h2>David Edwards</h2>
+      <dl>
+        <dt>Role</dt><dd>Asst. Music Director</dd>
+        <dt>Email</dt><dd>castmember06@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember06</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CREW MEMBER 07  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 07">
+    <img src="" alt="Ada">
+    <div class="tag">Ada</div>
+    <div class="info">
+      <h2>Iroh Adaku</h2>
+      <dl>
+        <dt>Role</dt><dd>Social Media Manager</dd>
+        <dt>Email</dt><dd>castmember07@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember07</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CREW MEMBER 08 ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 08">
+    <img src="" alt="Chisom">
+    <div class="tag">Chisom</div>
+    <div class="info">
+      <h2>Chisom Nwaobodo</h2>
+      <dl>
+        <dt>Role</dt><dd>Production Assistant</dd>
+        <dt>Email</dt><dd>castmember08@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember08</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CREW MEMBER 09  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 09">
+    <img src="./Assets/IMG_6321.jpg" alt="Demilade">
+    <div class="tag">Demilade</div>
+    <div class="info">
+      <h2>Demilade</h2>
+      <dl>
+        <dt>Role</dt><dd>Stage Manager</dd>
+        <dt>Email</dt><dd>castmember09@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember09</dd>
+      </dl>
+    </div>
+  </article>
+
+  <!-- ===== CREW MEMBER 10  ===== -->
+  <article class="c" tabindex="0" aria-label="Cast Member 10">
+    <img src="" alt="Seun">
+    <div class="tag">Seun</div>
+    <div class="info">
+      <h2>Seun </h2>
+      <dl>
+        <dt>Role</dt><dd>Sound Designer</dd>
+        <dt>Email</dt><dd>castmember10@example.com</dd>
+        <dt>Instagram</dt><dd>@castmember10</dd>
+      </dl>
+    </div>
+  </article>
+
+  
+</main>
+
+<footer id="contact">
+  <div class="fgrid">
+    <div><img src="./Assets/Story Theatre With Grandma Wura Logo NEW 1.png" alt="Story Theatre with Grandma Wura"></div>
+    <div>
+      <h4>Links</h4>
+      <ul>
+        <li><a href="./sponsorship.html"> Sponsor Story Theatre </a></li>
+        <li><a href="./donate.html">Donate</a></li>
+        <li><a href="./second.html">Buy Tickiets </a></li>
+      </ul>
+    </div>
+    <div><h4>Follow us</h4>
+      <ul>
+      <li><a href="https://www.instagram.com/proud_african_roots?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw=="><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+</svg> Proud African Roots</a></li>
+      
+      <li><a href="https://www.instagram.com/grandmawura?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=="><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+</svg> Grandma Wura</a></li><li><a href="https://www.proudafricanroots.com"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-globe" viewBox="0 0 16 16">
+  <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m7.5-6.923c-.67.204-1.335.82-1.887 1.855A8 8 0 0 0 5.145 4H7.5zM4.09 4a9.3 9.3 0 0 1 .64-1.539 7 7 0 0 1 .597-.933A7.03 7.03 0 0 0 2.255 4zm-.582 3.5c.03-.877.138-1.718.312-2.5H1.674a7 7 0 0 0-.656 2.5zM4.847 5a12.5 12.5 0 0 0-.338 2.5H7.5V5zM8.5 5v2.5h2.99a12.5 12.5 0 0 0-.337-2.5zM4.51 8.5a12.5 12.5 0 0 0 .337 2.5H7.5V8.5zm3.99 0V11h2.653c.187-.765.306-1.608.338-2.5zM5.145 12q.208.58.468 1.068c.552 1.035 1.218 1.65 1.887 1.855V12zm.182 2.472a7 7 0 0 1-.597-.933A9.3 9.3 0 0 1 4.09 12H2.255a7 7 0 0 0 3.072 2.472M3.82 11a13.7 13.7 0 0 1-.312-2.5h-2.49c.062.89.291 1.733.656 2.5zm6.853 3.472A7 7 0 0 0 13.745 12H11.91a9.3 9.3 0 0 1-.64 1.539 7 7 0 0 1-.597.933M8.5 12v2.923c.67-.204 1.335-.82 1.887-1.855q.26-.487.468-1.068zm3.68-1h2.146c.365-.767.594-1.61.656-2.5h-2.49a13.7 13.7 0 0 1-.312 2.5m2.802-3.5a7 7 0 0 0-.656-2.5H12.18c.174.782.282 1.623.312 2.5zM11.27 2.461c.247.464.462.98.64 1.539h1.835a7 7 0 0 0-3.072-2.472c.218.284.418.598.597.933M10.855 4a8 8 0 0 0-.468-1.068C9.835 1.897 9.17 1.282 8.5 1.077V4z"/>
+</svg> www.proudafricanroots.com</a></li>
+    </ul></div>
+    <div><h4>Contact</h4><ul>
+      <li><a href="mailto:proudafricanroots@gmail.com"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-envelope" viewBox="0 0 16 16">
+  <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>
+</svg> proudafricanroots@gmail.com</a></li>
+
+<li><a href="mailto:grandmawurahub@gmail.com"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-envelope" viewBox="0 0 16 16">
+  <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>
+</svg> grandmawurahub@gmail.com</a></li>
+<li><a href="tel:+2348034025880"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-telephone" viewBox="0 0 16 16">
+  <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/>
+</svg> +234 803 402 5880</a></li>
+<li><a href="tel:+2348023404724"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-telephone" viewBox="0 0 16 16">
+  <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/>
+</svg> +234 802 340 4724</a></li>
+</ul></div>
+  </div>
+  <div class="copy">© 2026 Story Theatre with Grandma Wura · A Proud African Roots production</div>
+</footer>
+
+<script>
+// Only handles tap-to-open on touch screens. All cast details live in the HTML above.
+document.querySelectorAll(".c").forEach(function(el){
+  el.addEventListener("click", function(){
+    var was = el.classList.contains("open");
+    document.querySelectorAll(".c.open").forEach(function(o){o.classList.remove("open")});
+    if (!was) el.classList.add("open");
+  });
+  el.addEventListener("keydown", function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}});
+});
+document.querySelectorAll("img").forEach(function(i){i.addEventListener("error",function(){i.style.visibility="hidden"})});
+</script>
+</body>
+</html>
